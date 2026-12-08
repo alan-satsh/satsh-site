@@ -31,7 +31,7 @@
 </header>
 <main id="main">
   <section class="docs-hero">
-    <p class="eyebrow">Lunagen · v2.0.74</p>
+    <p class="eyebrow">Lunagen · v0.4.0</p>
     <h1 class="display"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></h1>
     <p><span data-lang="es">Todo lo que necesitas para simular, optimizar y visualizar cultivos con Lunagen: del primer ejemplo a la referencia de la API.</span><span data-lang="en">Everything you need to simulate, optimize and visualize cultures with Lunagen: from the first example to the API reference.</span></p>
     <div class="docs-nav">
@@ -43,7 +43,7 @@
     <button class="btn btn--ghost toc-toggle" type="button"><span data-lang="es">Contenido</span><span data-lang="en">Contents</span></button>
     <nav class="toc" aria-label="Table of contents">
       <p class="toc-title"><span data-lang="es">En esta página</span><span data-lang="en">On this page</span></p>
-      <div data-lang="es"><ul><li><a href="#es-1-qué-es-lunagen">1. Qué es lunagen</a></li><li><a href="#es-2-instalación">2. Instalación</a></li><li><a href="#es-3-inicio-rápido">3. Inicio rápido</a></li><li><a href="#es-4-cómo-funciona">4. Cómo funciona</a></li><li><a href="#es-5-el-modelo-de-simulación">5. El modelo de simulación</a></li><li><a href="#es-6-describir-un-organismo">6. Describir un organismo</a><ul><li><a href="#es-las-partes">Las partes</a></li></ul></li><li><a href="#es-7-curvas-de-respuesta">7. Curvas de respuesta</a></li><li><a href="#es-8-estudios-simular-evaluar-y-optimizar">8. Estudios: simular, evaluar y optimizar</a><ul><li><a href="#es-métodos">Métodos</a></li><li><a href="#es-optimize">optimize</a></li></ul></li><li><a href="#es-9-métricas-y-objetivos">9. Métricas y objetivos</a><ul><li><a href="#es-métricas-propias">Métricas propias</a></li><li><a href="#es-objetivos">Objetivos</a></li></ul></li><li><a href="#es-10-ventana-en-vivo">10. Ventana en vivo</a></li><li><a href="#es-11-archivos-que-se-generan">11. Archivos que se generan</a></li><li><a href="#es-12-configuración-con-json-y-terminal">12. Configuración con JSON y terminal</a></li><li><a href="#es-13-calibración">13. Calibración</a></li><li><a href="#es-14-paralelismo-y-reproducibilidad">14. Paralelismo y reproducibilidad</a></li><li><a href="#es-15-referencia-de-la-api">15. Referencia de la API</a></li><li><a href="#es-16-pruebas">16. Pruebas</a></li><li><a href="#es-17-modelos-matemáticos-a-elegir">17. Modelos matemáticos a elegir</a><ul><li><a href="#es-cinética-de-toma-de-nutriente-physiologyuptake_model">Cinética de toma de nutriente (Physiology.uptake_model)</a></li><li><a href="#es-forma-de-la-respuesta-a-la-reserva-physiologyresponse_shape">Forma de la respuesta a la reserva (Physiology.response_shape)</a></li><li><a href="#es-más-curvas-de-respuesta">Más curvas de respuesta</a></li><li><a href="#es-motores-agentes-u-ode">Motores: agentes u ODE</a></li></ul></li><li><a href="#es-18-redes-neuronales-capas-y-activaciones-estilo-tensorflow">18. Redes neuronales (capas y activaciones estilo TensorFlow)</a><ul><li><a href="#es-una-curva-de-respuesta-definida-por-una-red">Una curva de respuesta definida por una red</a></li><li><a href="#es-búsqueda-guiada-por-una-red-neuronal">Búsqueda guiada por una red neuronal</a></li></ul></li><li><a href="#es-19-idioma-de-la-salida">19. Idioma de la salida</a></li><li><a href="#es-20-limitaciones-y-preguntas-frecuentes">20. Limitaciones y preguntas frecuentes</a></li></ul></div><div data-lang="en"><ul><li><a href="#en-1-what-is-lunagen">1. What is lunagen</a></li><li><a href="#en-2-installation">2. Installation</a></li><li><a href="#en-3-quick-start">3. Quick start</a></li><li><a href="#en-4-how-it-works">4. How it works</a></li><li><a href="#en-5-the-simulation-model">5. The simulation model</a></li><li><a href="#en-6-describing-an-organism">6. Describing an organism</a><ul><li><a href="#en-the-parts">The parts</a></li></ul></li><li><a href="#en-7-response-curves">7. Response curves</a></li><li><a href="#en-8-studies-simulate-evaluate-and-optimize">8. Studies: simulate, evaluate and optimize</a><ul><li><a href="#en-methods">Methods</a></li><li><a href="#en-optimize">optimize</a></li></ul></li><li><a href="#en-9-metrics-and-objectives">9. Metrics and objectives</a><ul><li><a href="#en-custom-metrics">Custom metrics</a></li><li><a href="#en-objectives">Objectives</a></li></ul></li><li><a href="#en-10-live-window">10. Live window</a></li><li><a href="#en-11-files-that-are-generated">11. Files that are generated</a></li><li><a href="#en-12-configuration-with-json-and-the-terminal">12. Configuration with JSON and the terminal</a></li><li><a href="#en-13-calibration">13. Calibration</a></li><li><a href="#en-14-parallelism-and-reproducibility">14. Parallelism and reproducibility</a></li><li><a href="#en-15-api-reference">15. API reference</a></li><li><a href="#en-16-tests">16. Tests</a></li><li><a href="#en-17-mathematical-models-to-choose-from">17. Mathematical models to choose from</a><ul><li><a href="#en-nutrient-uptake-kinetics-physiologyuptake_model">Nutrient-uptake kinetics (Physiology.uptake_model)</a></li><li><a href="#en-shape-of-the-response-to-the-reserve-physiologyresponse_shape">Shape of the response to the reserve (Physiology.response_shape)</a></li><li><a href="#en-more-response-curves">More response curves</a></li><li><a href="#en-engines-agents-or-ode">Engines: agents or ODE</a></li></ul></li><li><a href="#en-18-neural-networks-tensorflow-style-layers-and-activations">18. Neural networks (TensorFlow-style layers and activations)</a><ul><li><a href="#en-a-response-curve-defined-by-a-network">A response curve defined by a network</a></li><li><a href="#en-search-guided-by-a-neural-network">Search guided by a neural network</a></li></ul></li><li><a href="#en-19-output-language">19. Output language</a></li><li><a href="#en-20-limitations-and-frequently-asked-questions">20. Limitations and frequently asked questions</a></li></ul></div>
+      <div data-lang="es"><ul><li><a href="#es-1-qué-es-lunagen">1. Qué es lunagen</a></li><li><a href="#es-2-instalación">2. Instalación</a></li><li><a href="#es-3-inicio-rápido">3. Inicio rápido</a></li><li><a href="#es-4-cómo-funciona">4. Cómo funciona</a></li><li><a href="#es-5-el-modelo-de-simulación">5. El modelo de simulación</a></li><li><a href="#es-6-describir-un-organismo">6. Describir un organismo</a><ul><li><a href="#es-las-partes">Las partes</a></li></ul></li><li><a href="#es-7-curvas-de-respuesta">7. Curvas de respuesta</a></li><li><a href="#es-8-estudios-simular-evaluar-y-optimizar">8. Estudios: simular, evaluar y optimizar</a><ul><li><a href="#es-métodos">Métodos</a></li><li><a href="#es-optimize">optimize</a></li></ul></li><li><a href="#es-9-métricas-y-objetivos">9. Métricas y objetivos</a><ul><li><a href="#es-métricas-propias">Métricas propias</a></li><li><a href="#es-objetivos">Objetivos</a></li></ul></li><li><a href="#es-10-ventana-en-vivo">10. Ventana en vivo</a></li><li><a href="#es-11-archivos-que-se-generan">11. Archivos que se generan</a></li><li><a href="#es-12-configuración-con-json-y-terminal">12. Configuración con JSON y terminal</a></li><li><a href="#es-13-calibración">13. Calibración</a></li><li><a href="#es-14-paralelismo-y-reproducibilidad">14. Paralelismo y reproducibilidad</a></li><li><a href="#es-15-referencia-de-la-api">15. Referencia de la API</a></li><li><a href="#es-16-pruebas">16. Pruebas</a></li><li><a href="#es-17-modelos-matemáticos-a-elegir">17. Modelos matemáticos a elegir</a><ul><li><a href="#es-cinética-de-toma-de-nutriente-physiologyuptake_model">Cinética de toma de nutriente (Physiology.uptake_model)</a></li><li><a href="#es-forma-de-la-respuesta-a-la-reserva-physiologyresponse_shape">Forma de la respuesta a la reserva (Physiology.response_shape)</a></li><li><a href="#es-más-curvas-de-respuesta">Más curvas de respuesta</a></li><li><a href="#es-motores-agentes-u-ode">Motores: agentes u ODE</a></li></ul></li><li><a href="#es-18-redes-neuronales-capas-y-activaciones-estilo-tensorflow">18. Redes neuronales (capas y activaciones estilo TensorFlow)</a><ul><li><a href="#es-una-curva-de-respuesta-definida-por-una-red">Una curva de respuesta definida por una red</a></li><li><a href="#es-búsqueda-guiada-por-una-red-neuronal">Búsqueda guiada por una red neuronal</a></li></ul></li><li><a href="#es-19-idioma-de-la-salida">19. Idioma de la salida</a></li><li><a href="#es-20-cinéticas-empíricas-gompertz-y-más">20. Cinéticas empíricas (Gompertz y más)</a><ul><li><a href="#es-parámetros-que-dependen-de-las-condiciones">Parámetros que dependen de las condiciones</a></li><li><a href="#es-ajustar-a-datos">Ajustar a datos</a></li></ul></li><li><a href="#es-21-aprendizaje-automático-random-forest-y-gradient-boosting">21. Aprendizaje automático: random forest y gradient boosting</a><ul><li><a href="#es-emulador-del-simulador">Emulador del simulador</a></li><li><a href="#es-búsqueda-guiada-por-un-modelo">Búsqueda guiada por un modelo</a></li><li><a href="#es-un-modelo-entrenado-como-parámetro-o-como-curva">Un modelo entrenado como parámetro o como curva</a></li></ul></li><li><a href="#es-22-simulación-estructurada-puramente-con-modelos">22. Simulación estructurada puramente con modelos</a><ul><li><a href="#es-del-laboratorio-a-un-modelo-completo">Del laboratorio a un modelo completo</a></li></ul></li><li><a href="#es-23-limitaciones-y-preguntas-frecuentes">23. Limitaciones y preguntas frecuentes</a></li></ul></div><div data-lang="en"><ul><li><a href="#en-1-what-is-lunagen">1. What is lunagen</a></li><li><a href="#en-2-installation">2. Installation</a></li><li><a href="#en-3-quick-start">3. Quick start</a></li><li><a href="#en-4-how-it-works">4. How it works</a></li><li><a href="#en-5-the-simulation-model">5. The simulation model</a></li><li><a href="#en-6-describing-an-organism">6. Describing an organism</a><ul><li><a href="#en-the-parts">The parts</a></li></ul></li><li><a href="#en-7-response-curves">7. Response curves</a></li><li><a href="#en-8-studies-simulate-evaluate-and-optimize">8. Studies: simulate, evaluate and optimize</a><ul><li><a href="#en-methods">Methods</a></li><li><a href="#en-optimize">optimize</a></li></ul></li><li><a href="#en-9-metrics-and-objectives">9. Metrics and objectives</a><ul><li><a href="#en-custom-metrics">Custom metrics</a></li><li><a href="#en-objectives">Objectives</a></li></ul></li><li><a href="#en-10-live-window">10. Live window</a></li><li><a href="#en-11-files-that-are-generated">11. Files that are generated</a></li><li><a href="#en-12-configuration-with-json-and-the-terminal">12. Configuration with JSON and the terminal</a></li><li><a href="#en-13-calibration">13. Calibration</a></li><li><a href="#en-14-parallelism-and-reproducibility">14. Parallelism and reproducibility</a></li><li><a href="#en-15-api-reference">15. API reference</a></li><li><a href="#en-16-tests">16. Tests</a></li><li><a href="#en-17-mathematical-models-to-choose-from">17. Mathematical models to choose from</a><ul><li><a href="#en-nutrient-uptake-kinetics-physiologyuptake_model">Nutrient-uptake kinetics (Physiology.uptake_model)</a></li><li><a href="#en-shape-of-the-response-to-the-reserve-physiologyresponse_shape">Shape of the response to the reserve (Physiology.response_shape)</a></li><li><a href="#en-more-response-curves">More response curves</a></li><li><a href="#en-engines-agents-or-ode">Engines: agents or ODE</a></li></ul></li><li><a href="#en-18-neural-networks-tensorflow-style-layers-and-activations">18. Neural networks (TensorFlow-style layers and activations)</a><ul><li><a href="#en-a-response-curve-defined-by-a-network">A response curve defined by a network</a></li><li><a href="#en-search-guided-by-a-neural-network">Search guided by a neural network</a></li></ul></li><li><a href="#en-19-output-language">19. Output language</a></li><li><a href="#en-20-empirical-kinetics-gompertz-and-more">20. Empirical kinetics (Gompertz and more)</a><ul><li><a href="#en-parameters-that-depend-on-the-conditions">Parameters that depend on the conditions</a></li><li><a href="#en-fitting-to-data">Fitting to data</a></li></ul></li><li><a href="#en-21-machine-learning-random-forest-and-gradient-boosting">21. Machine learning: random forest and gradient boosting</a><ul><li><a href="#en-emulator-of-the-simulator">Emulator of the simulator</a></li><li><a href="#en-model-guided-search">Model-guided search</a></li><li><a href="#en-a-trained-model-as-a-parameter-or-as-a-curve">A trained model as a parameter or as a curve</a></li></ul></li><li><a href="#en-22-simulation-structured-purely-with-models">22. Simulation structured purely with models</a><ul><li><a href="#en-from-the-laboratory-to-a-complete-model">From the laboratory to a complete model</a></li></ul></li><li><a href="#en-23-limitations-and-frequently-asked-questions">23. Limitations and frequently asked questions</a></li></ul></div>
     </nav>
     <article class="prose">
       <div data-lang="es" lang="es"><h2 id="es-1-qué-es-lunagen">1. Qué es lunagen</h2>
@@ -67,7 +67,7 @@ aplica siempre las mismas ecuaciones.</p>
 <p>Requisitos: Python 3.9 o superior (probado en 3.12) y NumPy.</p>
 <pre><code class="language-bash">pip install lunagen                  # núcleo
 pip install &quot;lunagen[viz]&quot;           # + pygame-ce y scipy para la ventana en vivo
-pip install lunagen-2.0.74-py3-none-any.whl     # desde el archivo .whl
+pip install lunagen-0.4.0-py3-none-any.whl     # desde el archivo .whl
 </code></pre>
 <ul>
 <li><strong>pygame-ce</strong> abre la ventana (<code>viz=True</code>). También funciona con <code>pygame</code> clásico, pero no instales
@@ -438,7 +438,7 @@ parámetro</strong> (un texto), para calibrarlo sin tocar el código.</p>
     workers=1,                         # procesos en paralelo
     direction=None,                    # &quot;max&quot; | &quot;min&quot; (por defecto, el de la métrica)
     constraints=[],                    # [(métrica, operador, valor)]
-    engine=&quot;agent&quot;,                    # &quot;agent&quot; (por defecto) | &quot;ode&quot; | ODEEngine(...)  (ver §17)
+    engine=None,                       # None = el del modelo: &quot;agent&quot; (Organism) o el empírico (StructuredModel); &quot;ode&quot; | ODEEngine(...) (§17)
     language=None,                     # &quot;en&quot; | &quot;es&quot;: idioma de la salida (ver §19)
 )
 </code></pre>
@@ -499,8 +499,9 @@ parámetro</strong> (un texto), para calibrarlo sin tocar el código.</p>
     seconds_per_sim=4.0,     # duración en pantalla de cada simulación
     fps=45, fullscreen=False,
     language=None,           # &quot;en&quot; | &quot;es&quot; para esta ejecución
-    surrogate=None,          # red lg.nn.Sequential (method=&quot;surrogate&quot;); None = una por defecto
+    surrogate=None,          # method=&quot;surrogate&quot;: red lg.nn.Sequential, &quot;random_forest&quot;, &quot;gradient_boosting&quot;, &quot;ridge&quot; o un modelo de lg.ml
     surrogate_epochs=200, pool_size=2000,
+    acquisition=&quot;greedy&quot;, kappa=1.0,   # &quot;ucb&quot; = media + kappa·incertidumbre (explora más; random forest)
 )
 </code></pre>
 <p>Etapas (todas se imprimen en consola, y salen también en el log de la ventana):</p>
@@ -818,7 +819,9 @@ diccionario de pesos; <code>optimize</code> admite los mismos argumentos que <co
 <code>language</code> (<code>"en"</code>/<code>"es"</code>), <code>engine</code> (<code>"agent"</code>, <code>"ode"</code> o un diccionario con <code>"type"</code> y las opciones de
 <code>ODEEngine</code>), <code>calibration.physiology</code> (diccionario de <code>Physiology</code>, p. ej. <code>{"uptake_model": "haldane"}</code>) y
 <code>optimize.surrogate_layers</code> (lista de capas <code>{"units": 32, "activation": "relu"}</code> para <code>method="surrogate"</code>).
-En la terminal: <code>lunagen config.json --language es</code>.</p>
+En la terminal: <code>lunagen config.json --language es</code>.
+Un modelo estructurado (§22) también se describe en JSON, con parámetros numéricos:
+<code>"organism": {"structured": {"name": …, "variables": […], "biomass": {"model": "gompertz", "A": 3, "mu": 0.2, "lag": 5}, "substrate": {"yield_xs": 0.15, "variable": "glucose_gl"}, "products": {"p": {"model": "luedeking_piret", "alpha": 0.3, "beta": 0.01}}}}</code>.</p>
 <pre><code class="language-python">lg.run(&quot;config.json&quot;)
 </code></pre>
 <pre><code class="language-bash">lunagen config.json            # equivale a: python -m lunagen config.json
@@ -918,6 +921,18 @@ Tras calibrar, conviene mantener una prueba que vuelva a los valores originales 
 <tr>
 <td><code>lg.set_language</code>, <code>lg.get_language</code></td>
 <td>Idioma por defecto de la salida (§19).</td>
+</tr>
+<tr>
+<td><code>lg.kinetics</code> (<code>Gompertz</code>, <code>Logistic</code>, <code>Richards</code>, <code>Baranyi</code>, <code>Affine</code>, <code>fit_kinetic</code>)</td>
+<td>Curvas cinéticas empíricas y su ajuste a datos (§20).</td>
+</tr>
+<tr>
+<td><code>lg.ml</code> (<code>RandomForestRegressor</code>, <code>GradientBoostingRegressor</code>, <code>make_model</code>, <code>cross_val_score</code>…), <code>lg.Emulator</code>, <code>lg.Predictor</code>, <code>lg.MLEffect</code></td>
+<td>Aprendizaje automático y emulador (§21).</td>
+</tr>
+<tr>
+<td><code>lg.StructuredModel</code>, <code>lg.SubstrateBalance</code>, <code>lg.LuedekingPiret</code>, <code>lg.ProductYield</code>, <code>lg.EmpiricalEngine</code>, <code>lg.learn_curve_parameters</code></td>
+<td>Simulación estructurada solo con modelos (§22).</td>
 </tr>
 </tbody>
 </table></div>
@@ -1203,11 +1218,196 @@ también cambien, descríbelas en los dos idiomas: <code>Variable(..., label="Te
 <code>Product(..., label="Celulosa", label_en="Cellulose")</code> y <code>Organism(nutrient_label="Glucosa", nutrient_label_en="Glucose")</code>
 (si falta la versión en inglés, se usa la única que haya). El idioma no afecta a los mensajes de error ni a los nombres
 de las métricas.</p>
-<h2 id="es-20-limitaciones-y-preguntas-frecuentes">20. Limitaciones y preguntas frecuentes</h2>
+<h2 id="es-20-cinéticas-empíricas-gompertz-y-más">20. Cinéticas empíricas (Gompertz y más)</h2>
+<p><code>lg.kinetics</code> ofrece curvas de crecimiento y de producción en función del TIEMPO, con parámetros que defines tú y ajuste
+a datos de laboratorio. Son <strong>empíricas</strong>: describen la forma de la curva sin explicar el mecanismo.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Curva</th>
+<th>Parámetros</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Gompertz</code></td>
+<td><code>A</code>, <code>mu</code>, <code>lag</code>, <code>y0</code></td>
+<td><code>y = y0 + (A−y0)·exp(−exp(µ·e/(A−y0)·(lag−t) + 1))</code> (Zwietering)</td>
+</tr>
+<tr>
+<td><code>Logistic</code></td>
+<td><code>A</code>, <code>mu</code>, <code>lag</code>, <code>y0</code></td>
+<td><code>y = y0 + (A−y0) / (1 + exp(4µ/(A−y0)·(lag−t) + 2))</code></td>
+</tr>
+<tr>
+<td><code>Richards</code></td>
+<td><code>A</code>, <code>mu</code>, <code>lag</code>, <code>nu</code>, <code>y0</code></td>
+<td>Gompertz y logística generalizadas (<code>nu</code> = forma)</td>
+</tr>
+<tr>
+<td><code>Baranyi</code></td>
+<td><code>x0</code>, <code>xmax</code>, <code>mu</code>, <code>lag</code></td>
+<td>biomasa con fase de latencia (Baranyi y Roberts)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>A</code> es la asíntota (valor máximo), <code>mu</code> la pendiente máxima (unidades de <code>y</code> por hora; en Baranyi, tasa específica en 1/h),
+<code>lag</code> la latencia en horas e <code>y0</code> el valor inicial.</p>
+<pre><code class="language-python">g = lg.kinetics.Gompertz(A=4.0, mu=0.35, lag=6.0)
+g([0, 12, 24, 48])                                     # valores de la curva en esos tiempos
+</code></pre>
+<h3 id="es-parámetros-que-dependen-de-las-condiciones">Parámetros que dependen de las condiciones</h3>
+<p>Cada parámetro puede ser un <strong>número</strong>, una <strong>función</strong> de las condiciones o <code>lg.kinetics.Affine(variable, slope, intercept)</code>:</p>
+<pre><code class="language-python">g = lg.kinetics.Gompertz(
+    A=lambda c: 0.12 * c[&quot;glucose_gl&quot;],                                   # el máximo crece con la glucosa
+    mu=lg.kinetics.Affine(&quot;temperature_c&quot;, slope=0.02, intercept=-0.3, lo=0.05),
+    lag=6.0)
+g(t, cond={&quot;glucose_gl&quot;: 30, &quot;temperature_c&quot;: 30})
+</code></pre>
+<h3 id="es-ajustar-a-datos">Ajustar a datos</h3>
+<pre><code class="language-python">ajuste = lg.kinetics.Gompertz.fit(t, y, fixed={&quot;y0&quot;: 0.1})            # mínimos cuadrados (Levenberg–Marquardt, solo NumPy)
+ajuste.params, ajuste.r2, ajuste.rmse
+curva = ajuste.model()                                                # la curva ya con los parámetros ajustados
+lg.kinetics.fit_kinetic(&quot;richards&quot;, t, y, bounds={&quot;nu&quot;: (0.2, 5)})    # también por nombre
+</code></pre>
+<p><code>fixed</code> deja parámetros sin ajustar y <code>bounds</code> los acota. En Baranyi, <code>x0</code> y <code>lag</code> se parecen mucho en el ajuste: si conoces el
+inóculo, fija <code>x0</code>. Con pocos puntos (menos de ~8) el ajuste es poco fiable.</p>
+<h2 id="es-21-aprendizaje-automático-random-forest-y-gradient-boosting">21. Aprendizaje automático: random forest y gradient boosting</h2>
+<p><code>lg.ml</code> incluye, solo con NumPy (sin scikit-learn):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Nombre</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random forest</td>
+<td><code>"random_forest"</code> (<code>"rf"</code>)</td>
+<td>Promedio de árboles con remuestreo. Da incertidumbre (<code>predict_std</code>) y <code>oob_score_</code>.</td>
+</tr>
+<tr>
+<td>Gradient boosting</td>
+<td><code>"gradient_boosting"</code> (<code>"gb"</code>)</td>
+<td>Árboles que corrigen el error anterior. Pérdidas <code>squared_error</code>, <code>absolute_error</code>, <code>huber</code>; parada anticipada.</td>
+</tr>
+<tr>
+<td>Árbol de decisión</td>
+<td><code>"decision_tree"</code></td>
+<td>Un solo árbol.</td>
+</tr>
+<tr>
+<td>Ridge</td>
+<td><code>"ridge"</code></td>
+<td>Lineal con penalización: la opción segura con muy pocos datos.</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-python">modelo = lg.ml.make_model(&quot;random_forest&quot;, n_estimators=300, max_depth=8)        # o un diccionario / un modelo ya creado
+modelo.fit(X, y)                           # X: (n, d), y: (n,)
+modelo.predict(X_nuevo)
+modelo.predict_std(X_nuevo)                # incertidumbre (random forest)
+lg.ml.cross_val_score(modelo, X, y, k=5)   # R² por pliegue
+lg.ml.permutation_importance(modelo, X, y) # qué variables importan
+lg.ml.partial_dependence(modelo, X, feature=1)   # cómo cambia la predicción con una variable
+</code></pre>
+<h3 id="es-emulador-del-simulador">Emulador del simulador</h3>
+<p><code>Emulator</code> aprende el resultado de un <code>Study</code> (condiciones → objetivo) y lo predice en milisegundos:</p>
+<pre><code class="language-python">emu = lg.Emulator(study, &quot;gradient_boosting&quot;, n_estimators=200).fit(samples=300)
+emu.predict(temperature_c=37, ph=6.0)      # valor predicho
+emu.importances()                          # importancia por permutación, de mayor a menor
+emu.partial_dependence(&quot;ph&quot;)               # (valores, objetivo medio)
+emu.best()                                 # (condiciones, valor) óptimos según el emulador
+emu.r2_test_, emu.cv_scores_               # qué tan bien predice con datos que no vio
+</code></pre>
+<p><strong>Importante:</strong> predice el simulador, no el cultivo real. Llámalo "emulador del modelo".</p>
+<h3 id="es-búsqueda-guiada-por-un-modelo">Búsqueda guiada por un modelo</h3>
+<p>Con <code>method="surrogate"</code>, el modelo de apoyo puede ser una red neuronal (§18) o uno de estos:</p>
+<pre><code class="language-python">study.optimize(method=&quot;surrogate&quot;, surrogate=&quot;random_forest&quot;, acquisition=&quot;ucb&quot;, kappa=1.0)
+study.optimize(method=&quot;surrogate&quot;, surrogate={&quot;model&quot;: &quot;gradient_boosting&quot;, &quot;n_estimators&quot;: 300})
+</code></pre>
+<p><code>acquisition="ucb"</code> suma <code>kappa</code> veces la incertidumbre a la predicción, así explora zonas poco probadas; solo tiene efecto con
+modelos que dan incertidumbre (random forest).</p>
+<h3 id="es-un-modelo-entrenado-como-parámetro-o-como-curva">Un modelo entrenado como parámetro o como curva</h3>
+<pre><code class="language-python">A = lg.Predictor(modelo, [&quot;temperature_c&quot;, &quot;glucose_gl&quot;])           # función de las condiciones → número
+lg.kinetics.Gompertz(A=A, mu=0.3, lag=6.0)
+efecto = lg.MLEffect([&quot;temperature_c&quot;], &quot;random_forest&quot;).fit(T, crecimiento)   # curva de respuesta (factor) de un organismo
+</code></pre>
+<p>Los árboles dan curvas <strong>escalonadas</strong> y no extrapolan fuera del rango de los datos: para curvas suaves usa <code>NeuralEffect</code> o una fórmula.</p>
+<h2 id="es-22-simulación-estructurada-puramente-con-modelos">22. Simulación estructurada puramente con modelos</h2>
+<p><code>StructuredModel</code> simula <strong>sin agentes ni leyes de célula</strong>: tú defines la estructura con curvas y modelos, y los parámetros de cada pieza.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué es</th>
+<th>Opciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>biomass</code></td>
+<td>Biomasa X(t) en g/L</td>
+<td><code>Gompertz</code>, <code>Logistic</code>, <code>Richards</code>, <code>Baranyi</code></td>
+</tr>
+<tr>
+<td><code>substrate</code></td>
+<td>Balance de sustrato (opcional)</td>
+<td><code>SubstrateBalance(yield_xs, maintenance, variable, cap_biomass)</code></td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>{nombre: pieza}</code></td>
+<td><code>LuedekingPiret(alpha, beta)</code>, <code>GrowthAssociated</code>, <code>NonGrowthAssociated</code>, <code>ProductYield(y_ps)</code> o una curva cinética aplicada al producto</td>
+</tr>
+<tr>
+<td><code>death_rate</code></td>
+<td>Decaimiento de la biomasa (1/h) tras agotar el sustrato</td>
+<td>número o función</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-python">modelo = lg.StructuredModel(
+    name=&quot;K. xylinus (cinético)&quot;,
+    variables=[lg.Variable(&quot;temperature_c&quot;, 30, (22, 38), &quot;°C&quot;, &quot;Temperatura&quot;, &quot;{:.1f}&quot;, &quot;Temperature&quot;),
+               lg.Variable(&quot;glucose_gl&quot;, 20, (5, 60), &quot;g/L&quot;, &quot;Glucosa&quot;, &quot;{:.0f}&quot;, &quot;Glucose&quot;)],
+    biomass=lg.kinetics.Gompertz(A=lambda c: 0.12 * c[&quot;glucose_gl&quot;],
+                                 mu=lambda c: 0.3 * math.exp(-((c[&quot;temperature_c&quot;] - 32) / 5) ** 2) + 0.01,
+                                 lag=6.0, y0=0.05),
+    substrate=lg.SubstrateBalance(yield_xs=0.15, variable=&quot;glucose_gl&quot;),
+    products={&quot;cellulose&quot;: lg.LuedekingPiret(alpha=0.4, beta=0.01)},
+    product_labels={&quot;cellulose&quot;: {&quot;es&quot;: &quot;Celulosa&quot;, &quot;en&quot;: &quot;Cellulose&quot;}})
+
+study = lg.Study(modelo, objective=&quot;yield[cellulose]&quot;, sim={&quot;duration_h&quot;: 48})   # el motor empírico se elige solo
+study.optimize(samples=40, generations=4, population=10)
+</code></pre>
+<p>Todo funciona igual que con un organismo: <code>simulate</code>, <code>evaluate</code>, <code>metrics</code>, objetivos, restricciones, <code>optimize</code>, <code>Emulator</code> y los
+archivos de salida. <strong>Qué significa el resultado:</strong> <code>alive</code> es la biomasa en mg/L (g/L × <code>population_scale</code>, 1000 por defecto), así que
+<code>peak_population</code>, <code>max_growth_rate</code> y <code>doubling_time_h</code> son sobre la biomasa; no hay células individuales, por lo que el tiempo de
+vida no tiene significado, y no hay ventana en vivo.</p>
+<h3 id="es-del-laboratorio-a-un-modelo-completo">Del laboratorio a un modelo completo</h3>
+<p><code>learn_curve_parameters</code> ajusta la curva a CADA experimento y entrena un modelo de aprendizaje automático por parámetro
+(condiciones → parámetro):</p>
+<pre><code class="language-python">experimentos = [{&quot;conditions&quot;: {&quot;temperature_c&quot;: 28, &quot;glucose_gl&quot;: 20}, &quot;t&quot;: [0, 6, 12, ...], &quot;y&quot;: [0.05, 0.1, ...]},
+                ...]                                                       # uno por ensayo
+aprendido = lg.learn_curve_parameters(experimentos, curve=&quot;gompertz&quot;, model=&quot;random_forest&quot;, fixed={&quot;y0&quot;: 0.05})
+print(aprendido.summary())                                                 # R² del ajuste y de cada modelo
+modelo = lg.StructuredModel(..., biomass=aprendido.kinetic(), products={...})
+</code></pre>
+<p>Sin <code>model</code>, usa <code>ridge</code> si hay menos de 15 experimentos y <code>random_forest</code> si hay más. Los parámetros predichos se acotan al rango
+observado (±25 %), y los que casi no varían se dejan constantes. Con pocos experimentos el resultado es solo orientativo.</p>
+<h2 id="es-23-limitaciones-y-preguntas-frecuentes">23. Limitaciones y preguntas frecuentes</h2>
 <ul>
 <li><strong>Las posiciones X/Y de la ventana son decorativas.</strong> El modelo no es espacial.</li>
 <li><strong>El motor <code>ode</code> es una aproximación a nivel de población</strong>: no reproduce célula a célula el motor de agentes
   (no hay reservas individuales, edades ni linajes), no admite la ventana y su tiempo de vida es una estimación.</li>
+<li><strong>Gompertz y las demás cinéticas son empíricas:</strong> describen la forma de una curva, no su causa, y extrapolan mal fuera del rango de tus datos.</li>
+<li><strong>Un emulador o un modelo estructurado predice el MODELO, no el cultivo real.</strong> Hasta validarlo en el laboratorio, llámalo así en tu trabajo.</li>
+<li><strong>Los árboles (random forest, gradient boosting) no extrapolan</strong> y dan respuestas escalonadas; con muy pocos datos, usa <code>ridge</code>. La importancia "de impureza" del boosting se infla con variables sin efecto: usa <code>permutation_importance</code>.</li>
+<li><strong>En un <code>StructuredModel</code> no hay células individuales:</strong> el tiempo de vida (<code>mean_lifespan_h</code>…) no tiene significado y no hay ventana en vivo.</li>
 <li><strong>El idioma</strong> (<code>language</code>) cubre la ventana, el log y la consola; no traduce los mensajes de error de las
   excepciones ni los nombres de las métricas.</li>
 <li><strong>Las redes de <code>lg.nn</code> no usan TensorFlow.</strong> Las activaciones siguen sus nombres y fórmulas, pero no se ha
@@ -1246,7 +1446,7 @@ same equations.</p>
 <p>Requirements: Python 3.9 or later (tested on 3.12) and NumPy.</p>
 <pre><code class="language-bash">pip install lunagen                  # core
 pip install &quot;lunagen[viz]&quot;           # + pygame-ce and scipy for the live window
-pip install lunagen-2.0.74-py3-none-any.whl     # from the .whl file
+pip install lunagen-0.4.0-py3-none-any.whl     # from the .whl file
 </code></pre>
 <ul>
 <li><strong>pygame-ce</strong> opens the window (<code>viz=True</code>). It also works with classic <code>pygame</code>, but do not install
@@ -1618,7 +1818,7 @@ parameter</strong> (a string), so you can calibrate without touching the code.</
     workers=1,                         # parallel processes
     direction=None,                    # &quot;max&quot; | &quot;min&quot; (by default, the metric's own)
     constraints=[],                    # [(metric, operator, value)]
-    engine=&quot;agent&quot;,                    # &quot;agent&quot; (default) | &quot;ode&quot; | ODEEngine(...)  (see §17)
+    engine=None,                       # None = the model's own: &quot;agent&quot; (Organism) or the empirical one (StructuredModel); &quot;ode&quot; | ODEEngine(...) (§17)
     language=None,                     # &quot;en&quot; | &quot;es&quot;: language of the output (see §19)
 )
 </code></pre>
@@ -1679,8 +1879,9 @@ parameter</strong> (a string), so you can calibrate without touching the code.</
     seconds_per_sim=4.0,     # on-screen duration of each simulation
     fps=45, fullscreen=False,
     language=None,           # &quot;en&quot; | &quot;es&quot; for this run
-    surrogate=None,          # lg.nn.Sequential network (method=&quot;surrogate&quot;); None = a default one
+    surrogate=None,          # method=&quot;surrogate&quot;: lg.nn.Sequential network, &quot;random_forest&quot;, &quot;gradient_boosting&quot;, &quot;ridge&quot; or an lg.ml model
     surrogate_epochs=200, pool_size=2000,
+    acquisition=&quot;greedy&quot;, kappa=1.0,   # &quot;ucb&quot; = mean + kappa·uncertainty (explores more; random forest)
 )
 </code></pre>
 <p>Stages (all printed to the console, and also shown in the window's log):</p>
@@ -1999,7 +2200,9 @@ weights; <code>optimize</code> accepts the same arguments as <code>Study.optimiz
 (<code>"en"</code>/<code>"es"</code>), <code>engine</code> (<code>"agent"</code>, <code>"ode"</code> or a dictionary with <code>"type"</code> and the <code>ODEEngine</code> options),
 <code>calibration.physiology</code> (a <code>Physiology</code> dictionary, e.g. <code>{"uptake_model": "haldane"}</code>) and
 <code>optimize.surrogate_layers</code> (a list of layers <code>{"units": 32, "activation": "relu"}</code> for <code>method="surrogate"</code>).
-In the terminal: <code>lunagen config.json --language en</code>.</p>
+In the terminal: <code>lunagen config.json --language en</code>.
+A structured model (§22) can also be described in JSON, with numeric parameters:
+<code>"organism": {"structured": {"name": …, "variables": […], "biomass": {"model": "gompertz", "A": 3, "mu": 0.2, "lag": 5}, "substrate": {"yield_xs": 0.15, "variable": "glucose_gl"}, "products": {"p": {"model": "luedeking_piret", "alpha": 0.3, "beta": 0.01}}}}</code>.</p>
 <pre><code class="language-python">lg.run(&quot;config.json&quot;)
 </code></pre>
 <pre><code class="language-bash">lunagen config.json            # equivalent to: python -m lunagen config.json
@@ -2097,6 +2300,18 @@ it is wise to keep a test that returns to the original values (see §16).</p>
 <tr>
 <td><code>lg.set_language</code>, <code>lg.get_language</code></td>
 <td>Default language of the output (§19).</td>
+</tr>
+<tr>
+<td><code>lg.kinetics</code> (<code>Gompertz</code>, <code>Logistic</code>, <code>Richards</code>, <code>Baranyi</code>, <code>Affine</code>, <code>fit_kinetic</code>)</td>
+<td>Empirical kinetic curves and their fitting to data (§20).</td>
+</tr>
+<tr>
+<td><code>lg.ml</code> (<code>RandomForestRegressor</code>, <code>GradientBoostingRegressor</code>, <code>make_model</code>, <code>cross_val_score</code>…), <code>lg.Emulator</code>, <code>lg.Predictor</code>, <code>lg.MLEffect</code></td>
+<td>Machine learning and the emulator (§21).</td>
+</tr>
+<tr>
+<td><code>lg.StructuredModel</code>, <code>lg.SubstrateBalance</code>, <code>lg.LuedekingPiret</code>, <code>lg.ProductYield</code>, <code>lg.EmpiricalEngine</code>, <code>lg.learn_curve_parameters</code></td>
+<td>Simulation structured purely with models (§22).</td>
 </tr>
 </tbody>
 </table></div>
@@ -2383,11 +2598,195 @@ too, describe them in both languages: <code>Variable(..., label="Temperatura", l
 <code>Product(..., label="Celulosa", label_en="Cellulose")</code> and <code>Organism(nutrient_label="Glucosa", nutrient_label_en="Glucose")</code>
 (if the English version is missing, the only one available is used). The language does not affect error messages or
 metric names.</p>
-<h2 id="en-20-limitations-and-frequently-asked-questions">20. Limitations and frequently asked questions</h2>
+<h2 id="en-20-empirical-kinetics-gompertz-and-more">20. Empirical kinetics (Gompertz and more)</h2>
+<p><code>lg.kinetics</code> offers growth and production curves as a function of TIME, with parameters you define and fitting to laboratory
+data. They are <strong>empirical</strong>: they describe the shape of the curve without explaining the mechanism.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Curve</th>
+<th>Parameters</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Gompertz</code></td>
+<td><code>A</code>, <code>mu</code>, <code>lag</code>, <code>y0</code></td>
+<td><code>y = y0 + (A−y0)·exp(−exp(µ·e/(A−y0)·(lag−t) + 1))</code> (Zwietering)</td>
+</tr>
+<tr>
+<td><code>Logistic</code></td>
+<td><code>A</code>, <code>mu</code>, <code>lag</code>, <code>y0</code></td>
+<td><code>y = y0 + (A−y0) / (1 + exp(4µ/(A−y0)·(lag−t) + 2))</code></td>
+</tr>
+<tr>
+<td><code>Richards</code></td>
+<td><code>A</code>, <code>mu</code>, <code>lag</code>, <code>nu</code>, <code>y0</code></td>
+<td>Generalized Gompertz and logistic (<code>nu</code> = shape)</td>
+</tr>
+<tr>
+<td><code>Baranyi</code></td>
+<td><code>x0</code>, <code>xmax</code>, <code>mu</code>, <code>lag</code></td>
+<td>biomass with a lag phase (Baranyi and Roberts)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>A</code> is the asymptote (maximum value), <code>mu</code> the maximum slope (units of <code>y</code> per hour; in Baranyi, the specific rate in 1/h),
+<code>lag</code> the lag time in hours and <code>y0</code> the initial value.</p>
+<pre><code class="language-python">g = lg.kinetics.Gompertz(A=4.0, mu=0.35, lag=6.0)
+g([0, 12, 24, 48])                                     # curve values at those times
+</code></pre>
+<h3 id="en-parameters-that-depend-on-the-conditions">Parameters that depend on the conditions</h3>
+<p>Every parameter can be a <strong>number</strong>, a <strong>function</strong> of the conditions or <code>lg.kinetics.Affine(variable, slope, intercept)</code>:</p>
+<pre><code class="language-python">g = lg.kinetics.Gompertz(
+    A=lambda c: 0.12 * c[&quot;glucose_gl&quot;],                                   # the maximum grows with glucose
+    mu=lg.kinetics.Affine(&quot;temperature_c&quot;, slope=0.02, intercept=-0.3, lo=0.05),
+    lag=6.0)
+g(t, cond={&quot;glucose_gl&quot;: 30, &quot;temperature_c&quot;: 30})
+</code></pre>
+<h3 id="en-fitting-to-data">Fitting to data</h3>
+<pre><code class="language-python">fit = lg.kinetics.Gompertz.fit(t, y, fixed={&quot;y0&quot;: 0.1})               # least squares (Levenberg–Marquardt, NumPy only)
+fit.params, fit.r2, fit.rmse
+curve = fit.model()                                                   # the curve with the fitted parameters
+lg.kinetics.fit_kinetic(&quot;richards&quot;, t, y, bounds={&quot;nu&quot;: (0.2, 5)})    # also by name
+</code></pre>
+<p><code>fixed</code> leaves parameters unfitted and <code>bounds</code> constrains them. In Baranyi, <code>x0</code> and <code>lag</code> are strongly correlated in the fit: if you
+know the inoculum, fix <code>x0</code>. With few points (under ~8) the fit is unreliable.</p>
+<h2 id="en-21-machine-learning-random-forest-and-gradient-boosting">21. Machine learning: random forest and gradient boosting</h2>
+<p><code>lg.ml</code> includes, with NumPy only (no scikit-learn):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random forest</td>
+<td><code>"random_forest"</code> (<code>"rf"</code>)</td>
+<td>Average of trees with resampling. Gives uncertainty (<code>predict_std</code>) and <code>oob_score_</code>.</td>
+</tr>
+<tr>
+<td>Gradient boosting</td>
+<td><code>"gradient_boosting"</code> (<code>"gb"</code>)</td>
+<td>Trees that correct the previous error. Losses <code>squared_error</code>, <code>absolute_error</code>, <code>huber</code>; early stopping.</td>
+</tr>
+<tr>
+<td>Decision tree</td>
+<td><code>"decision_tree"</code></td>
+<td>A single tree.</td>
+</tr>
+<tr>
+<td>Ridge</td>
+<td><code>"ridge"</code></td>
+<td>Penalized linear model: the safe choice with very little data.</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-python">model = lg.ml.make_model(&quot;random_forest&quot;, n_estimators=300, max_depth=8)         # or a dictionary / an existing model
+model.fit(X, y)                            # X: (n, d), y: (n,)
+model.predict(X_new)
+model.predict_std(X_new)                   # uncertainty (random forest)
+lg.ml.cross_val_score(model, X, y, k=5)    # R² per fold
+lg.ml.permutation_importance(model, X, y)  # which variables matter
+lg.ml.partial_dependence(model, X, feature=1)    # how the prediction changes with one variable
+</code></pre>
+<h3 id="en-emulator-of-the-simulator">Emulator of the simulator</h3>
+<p><code>Emulator</code> learns the result of a <code>Study</code> (conditions → objective) and predicts it in milliseconds:</p>
+<pre><code class="language-python">emu = lg.Emulator(study, &quot;gradient_boosting&quot;, n_estimators=200).fit(samples=300)
+emu.predict(temperature_c=37, ph=6.0)      # predicted value
+emu.importances()                          # permutation importance, highest first
+emu.partial_dependence(&quot;ph&quot;)               # (values, mean objective)
+emu.best()                                 # (conditions, value) optimal according to the emulator
+emu.r2_test_, emu.cv_scores_               # how well it predicts data it has not seen
+</code></pre>
+<p><strong>Important:</strong> it predicts the simulator, not the real culture. Call it "emulator of the model".</p>
+<h3 id="en-model-guided-search">Model-guided search</h3>
+<p>With <code>method="surrogate"</code>, the supporting model can be a neural network (§18) or one of these:</p>
+<pre><code class="language-python">study.optimize(method=&quot;surrogate&quot;, surrogate=&quot;random_forest&quot;, acquisition=&quot;ucb&quot;, kappa=1.0)
+study.optimize(method=&quot;surrogate&quot;, surrogate={&quot;model&quot;: &quot;gradient_boosting&quot;, &quot;n_estimators&quot;: 300})
+</code></pre>
+<p><code>acquisition="ucb"</code> adds <code>kappa</code> times the uncertainty to the prediction, so it explores little-tried areas; it only has an effect with
+models that give uncertainty (random forest).</p>
+<h3 id="en-a-trained-model-as-a-parameter-or-as-a-curve">A trained model as a parameter or as a curve</h3>
+<pre><code class="language-python">A = lg.Predictor(model, [&quot;temperature_c&quot;, &quot;glucose_gl&quot;])            # function of the conditions → number
+lg.kinetics.Gompertz(A=A, mu=0.3, lag=6.0)
+effect = lg.MLEffect([&quot;temperature_c&quot;], &quot;random_forest&quot;).fit(T, growth)         # response curve (factor) of an organism
+</code></pre>
+<p>Trees give <strong>stepwise</strong> curves and do not extrapolate outside the data range: for smooth curves use <code>NeuralEffect</code> or a formula.</p>
+<h2 id="en-22-simulation-structured-purely-with-models">22. Simulation structured purely with models</h2>
+<p><code>StructuredModel</code> simulates <strong>without agents or cell laws</strong>: you define the structure with curves and models, and the parameters of each piece.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>biomass</code></td>
+<td>Biomass X(t) in g/L</td>
+<td><code>Gompertz</code>, <code>Logistic</code>, <code>Richards</code>, <code>Baranyi</code></td>
+</tr>
+<tr>
+<td><code>substrate</code></td>
+<td>Substrate balance (optional)</td>
+<td><code>SubstrateBalance(yield_xs, maintenance, variable, cap_biomass)</code></td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td><code>{name: piece}</code></td>
+<td><code>LuedekingPiret(alpha, beta)</code>, <code>GrowthAssociated</code>, <code>NonGrowthAssociated</code>, <code>ProductYield(y_ps)</code> or a kinetic curve applied to the product</td>
+</tr>
+<tr>
+<td><code>death_rate</code></td>
+<td>Biomass decay (1/h) after the substrate runs out</td>
+<td>number or function</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-python">model = lg.StructuredModel(
+    name=&quot;K. xylinus (kinetic)&quot;,
+    variables=[lg.Variable(&quot;temperature_c&quot;, 30, (22, 38), &quot;°C&quot;, &quot;Temperatura&quot;, &quot;{:.1f}&quot;, &quot;Temperature&quot;),
+               lg.Variable(&quot;glucose_gl&quot;, 20, (5, 60), &quot;g/L&quot;, &quot;Glucosa&quot;, &quot;{:.0f}&quot;, &quot;Glucose&quot;)],
+    biomass=lg.kinetics.Gompertz(A=lambda c: 0.12 * c[&quot;glucose_gl&quot;],
+                                 mu=lambda c: 0.3 * math.exp(-((c[&quot;temperature_c&quot;] - 32) / 5) ** 2) + 0.01,
+                                 lag=6.0, y0=0.05),
+    substrate=lg.SubstrateBalance(yield_xs=0.15, variable=&quot;glucose_gl&quot;),
+    products={&quot;cellulose&quot;: lg.LuedekingPiret(alpha=0.4, beta=0.01)},
+    product_labels={&quot;cellulose&quot;: {&quot;es&quot;: &quot;Celulosa&quot;, &quot;en&quot;: &quot;Cellulose&quot;}})
+
+study = lg.Study(model, objective=&quot;yield[cellulose]&quot;, sim={&quot;duration_h&quot;: 48})    # the empirical engine is chosen automatically
+study.optimize(samples=40, generations=4, population=10)
+</code></pre>
+<p>Everything works as with an organism: <code>simulate</code>, <code>evaluate</code>, <code>metrics</code>, objectives, constraints, <code>optimize</code>, <code>Emulator</code> and the output
+files. <strong>What the result means:</strong> <code>alive</code> is the biomass in mg/L (g/L × <code>population_scale</code>, 1000 by default), so <code>peak_population</code>,
+<code>max_growth_rate</code> and <code>doubling_time_h</code> refer to the biomass; there are no individual cells, so lifespan has no meaning, and there is no
+live window.</p>
+<h3 id="en-from-the-laboratory-to-a-complete-model">From the laboratory to a complete model</h3>
+<p><code>learn_curve_parameters</code> fits the curve to EACH experiment and trains one machine-learning model per parameter (conditions → parameter):</p>
+<pre><code class="language-python">experiments = [{&quot;conditions&quot;: {&quot;temperature_c&quot;: 28, &quot;glucose_gl&quot;: 20}, &quot;t&quot;: [0, 6, 12, ...], &quot;y&quot;: [0.05, 0.1, ...]},
+               ...]                                                        # one per trial
+learned = lg.learn_curve_parameters(experiments, curve=&quot;gompertz&quot;, model=&quot;random_forest&quot;, fixed={&quot;y0&quot;: 0.05})
+print(learned.summary())                                                   # R² of the fit and of each model
+model = lg.StructuredModel(..., biomass=learned.kinetic(), products={...})
+</code></pre>
+<p>Without <code>model</code>, it uses <code>ridge</code> with fewer than 15 experiments and <code>random_forest</code> with more. Predicted parameters are clipped to the
+observed range (±25 %), and those that barely vary are left constant. With few experiments the result is only indicative.</p>
+<h2 id="en-23-limitations-and-frequently-asked-questions">23. Limitations and frequently asked questions</h2>
 <ul>
 <li><strong>The X/Y positions in the window are decorative.</strong> The model is not spatial.</li>
 <li><strong>The <code>ode</code> engine is a population-level approximation</strong>: it does not reproduce the agent engine cell by cell
   (no individual reserves, ages or lineages), it does not support the window and its lifespan is an estimate.</li>
+<li><strong>Gompertz and the other kinetics are empirical:</strong> they describe the shape of a curve, not its cause, and extrapolate poorly outside the range of your data.</li>
+<li><strong>An emulator or a structured model predicts the MODEL, not the real culture.</strong> Until it is validated in the laboratory, call it that in your work.</li>
+<li><strong>Trees (random forest, gradient boosting) do not extrapolate</strong> and give stepwise responses; with very little data, use <code>ridge</code>. Boosting's "impurity" importance is inflated for variables with no effect: use <code>permutation_importance</code>.</li>
+<li><strong>A <code>StructuredModel</code> has no individual cells:</strong> lifespan (<code>mean_lifespan_h</code>…) has no meaning and there is no live window.</li>
 <li><strong>The language</strong> (<code>language</code>) covers the window, the log and the console; it does not translate the error
   messages of exceptions or the metric names.</li>
 <li><strong>The <code>lg.nn</code> networks do not use TensorFlow.</strong> The activations follow its names and formulas, but numerical
