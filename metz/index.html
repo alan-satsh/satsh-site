@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Abrir hasta 00:00 01/01/2027</title>
+<title>Girasoles en el cielo, feliz 2027</title>
 <meta name="claude:search" content="Tarjeta animada de Año Nuevo 2027. Un reloj cuenta hasta la medianoche del 2027 y estallan fuegos artificiales en forma de girasol sobre montañas y agua. Se puede tocar el cielo para lanzar más.">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Kurale&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -41,8 +41,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #texto{white-space:pre-line;font-family:Kurale,serif;font-size:clamp(14px,2.6vw,19px);line-height:1.55}
 .n{position:absolute;top:0;color:#e9ddff;font-style:normal;animation:nieve linear infinite}
 @keyframes nieve{from{translate:0 -10vh}to{translate:6vw 110vh}}
-#rus span{display:inline-block;white-space:pre;animation:ola 2s ease-in-out infinite}
-@keyframes ola{50%{translate:0 -8px;color:var(--oro);text-shadow:0 0 18px #ffb300}}
+#rus{animation:flota 3.5s ease-in-out -1s infinite}
 </style>
 </head>
 <body>
@@ -106,18 +105,23 @@ function medir(){
     f.fillStyle=`rgba(${azar(['255,170,110','230,120,200','120,160,255'])},${rnd(.05,.22)})`;f.fillRect(rnd(-20,W),y,an,1.4);}
 }
 
+// Cada girasol toca el siguiente arpegio: Do, Sol, La menor, Fa
+const acordes=[[60,64,67,72],[59,62,67,71],[57,60,64,69],[57,60,65,69]];
+let turno=0,libre=0;
 function sonido(){
   if(!audio)return;
-  const n=audio.sampleRate*1.2,b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);
-  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(Math.pow(1-i/n,6)+(Math.random()<.002?1-i/n:0));
-  const s=audio.createBufferSource(),l=audio.createBiquadFilter(),v=audio.createGain();
-  s.buffer=b;l.type='lowpass';l.frequency.value=420;v.gain.value=.8;
-  s.connect(l).connect(v).connect(audio.destination);s.start();
-  // golpe grave
-  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
-  o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.6);
-  g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);
-  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.8);
+  const ini=Math.max(audio.currentTime,libre);
+  if(ini>audio.currentTime+1)return;
+  libre=ini+.88;
+  acordes[turno++%4].forEach((nota,i)=>{
+    const t=ini+i*.22,hz=440*Math.pow(2,(nota-69)/12);
+    [[1,.16],[2,.05],[3,.02]].forEach(([arm,vol])=>{
+      const o=audio.createOscillator(),g=audio.createGain();
+      o.type=arm===1?'triangle':'sine';o.frequency.value=hz*arm;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+2.2/arm);
+      o.connect(g).connect(audio.destination);o.start(t);o.stop(t+2.3);
+    });
+  });
 }
 
 function lanzar(x,y,r,morado){cohetes.push({morado,x0:x+rnd(-60,60),x1:x,y1:y,r,t:0,x,y:hor});}
@@ -201,7 +205,6 @@ $('titulo').textContent='¡Feliz Año Nuevo'+(NOMBRE?', '+NOMBRE:'')+'!';
 for(let i=0;i<45;i++){const s=document.createElement('i');s.className='e';s.textContent=i%3?'·':'✦';s.style.cssText=`left:${rnd(2,96)}%;top:${rnd(2,96)}%;font-style:normal;animation-delay:-${rnd(0,2)}s`;$('inicio').append(s);}
 for(let i=0;i<4;i++){const s=document.createElement('i');s.className='fz';s.style.cssText=`left:${rnd(50,100)}%;top:${rnd(0,55)}%;animation-delay:${i*1.3}s`;$('inicio').append(s);}
 for(let i=0;i<40;i++){const s=document.createElement('i');s.className='n';s.textContent='❄︎';s.style.cssText=`left:${rnd(0,98)}%;font-size:${rnd(8,18)}px;animation-duration:${rnd(6,13)}s;animation-delay:-${rnd(0,12)}s`;$('inicio').append(s);}
-$('rus').replaceChildren(...[...$('rus').textContent].map((l,i)=>{const s=document.createElement('span');s.textContent=l;s.style.animationDelay=i*.1+'s';return s;}));
 $('texto').textContent=MENSAJE;
 $('msg').style.visibility='hidden';
 $('abrir').onclick=()=>{
