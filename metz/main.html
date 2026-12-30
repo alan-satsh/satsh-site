@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Girasoles en el cielo, feliz 2027</title>
+<meta name="claude:search" content="Tarjeta animada de Año Nuevo. Un reloj cuenta hasta la medianoche del 2027 y estallan fuegos artificiales en forma de girasol sobre montañas y agua. Se puede tocar el cielo para lanzar más.">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Kurale&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;--noche:#030208;--oro:#ffd23f;--crema:#fff3c4;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--noche);color:var(--crema);font-family:'JetBrains Mono',monospace}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}
+.capa{position:fixed;left:0;right:0;text-align:center;padding:0 16px;pointer-events:none}
+#reloj{top:40%;transition:top 1.2s ease}
+#fecha{font-size:clamp(14px,3vw,22px);opacity:.75}
+#hora{font-family:VT323,monospace;font-size:clamp(64px,19vw,170px);text-shadow:0 0 24px #ffd23f88}
+.fin #reloj{top:calc(10px + env(safe-area-inset-top,0px))}
+.fin #hora{font-size:clamp(20px,4vw,32px)}
+#msg{bottom:calc(4% + env(safe-area-inset-bottom,0px));opacity:0;transform:translateY(20px);transition:2s}
+#msg.ver{opacity:1;transform:none}
+h1{font:400 clamp(32px,7.5vw,72px)/1.2 Kurale,serif;color:var(--oro);text-shadow:0 0 28px #ffb30099,0 2px 8px #000}
+p{font-size:clamp(13px,2.4vw,17px);line-height:1.7;max-width:36em;margin:10px auto;text-shadow:0 1px 6px #000,0 0 12px #000}
+button{pointer-events:auto;font:400 18px Kurale,serif;background:var(--oro);color:#241600;border:0;border-radius:40px;padding:14px 28px;cursor:pointer;box-shadow:0 0 30px #ffd23f66}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#inicio{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;background:var(--noche);text-align:center;padding:20px;z-index:2;transition:opacity 1s}
+#inicio.fuera{opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}
+@keyframes flota{50%{translate:0 -10px}}
+@keyframes pulso{50%{scale:1.08;box-shadow:0 0 48px #ffd23f}}
+@keyframes titila{50%{opacity:.15;scale:.6}}
+@keyframes fugaz{0%{translate:0 0;opacity:0}4%{opacity:1}28%,100%{translate:-70vw 32vw;opacity:0}}
+#luna,#inicio h1,#msg h1{animation:flota 3.5s ease-in-out infinite}
+#inicio h1{animation-delay:-1s}
+#abrir{animation:pulso 1.8s ease-in-out infinite}
+#msg p{animation:flota 4.5s ease-in-out -2s infinite}
+@keyframes alarma{50%{opacity:.12}}
+#fecha,#hora{animation:alarma 1s steps(1) infinite}
+#fecha{font-family:VT323,monospace;font-size:clamp(24px,5vw,40px)}
+.e{position:absolute;color:var(--oro);animation:titila 2s ease-in-out infinite}
+.fz{position:absolute;width:120px;height:2px;rotate:-24.6deg;opacity:0;background:linear-gradient(90deg,#ffd23f,transparent);animation:fugaz 5s linear infinite}
+#texto{white-space:pre-line;font-family:Kurale,serif;font-size:clamp(14px,2.6vw,19px);line-height:1.55}
+.n{position:absolute;top:0;color:#e9ddff;font-style:normal;animation:nieve linear infinite}
+@keyframes nieve{from{translate:0 -10vh}to{translate:6vw 110vh}}
+#rus span{display:inline-block;white-space:pre;animation:ola 2s ease-in-out infinite}
+@keyframes ola{50%{translate:0 -8px;color:var(--oro);text-shadow:0 0 18px #ffb300}}
+</style>
+</head>
+<body>
+<canvas id="fondo"></canvas><canvas id="cielo" aria-label="Fuegos artificiales en forma de girasol"></canvas>
+<div class="capa" id="reloj"><div id="fecha">31/12/2026</div><div id="hora">23:59:57</div></div>
+<div class="capa" id="msg"><h1 id="titulo"></h1><div id="rus" lang="ru" style="font:clamp(18px,4vw,30px) Kurale,serif;color:#e9ddff;text-shadow:0 0 12px #000">С Новым годом!</div><p id="texto"></p></div>
+<div id="inicio"><svg id="luna" width="120" height="120" viewBox="0 0 100 100" aria-hidden="true" style="filter:drop-shadow(0 0 16px #ffd23f99)"><path fill="#ffd23f" d="M62 8a44 44 0 1 0 30 62A36 36 0 0 1 62 8z"/></svg><h1>Mira, tengo algo para ti</h1><button id="abrir">Abre tu regalo</button></div>
+<script>
+// ✏️ PERSONALIZA AQUÍ
+const NOMBRE = "Metzcitita preciosa";
+const MENSAJE = "No hay girasoles de noche, así que te hice unos en el cielo.\nY, si me preguntas qué deseo para este año, deseo que logres cosas increíbles, que este año te regale momentos preciosos y que, egoístamente, pueda estar cerquita de ti para verlos y echarte porras.\n\n¿Cuál es tu deseo para este año?";
+
+const $=id=>document.getElementById(id), F=$('fondo'), C=$('cielo'), f=F.getContext('2d'), c=C.getContext('2d');
+let W,H,hor,parts=[],cohetes=[],fugaces=[],activo=false,timers=[],audio;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+function medir(){
+  const d=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;hor=H*.78;
+  for(const [cv,x] of [[F,f],[C,c]]){cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);}
+  const g=f.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#020106');g.addColorStop(.6,'#0d0619');g.addColorStop(.78,'#1f0c31');g.addColorStop(.781,'#07030f');g.addColorStop(1,'#020104');
+  f.fillStyle=g;f.fillRect(0,0,W,H);
+  f.font='12px JetBrains Mono,monospace';
+  const azar=s=>s[Math.random()*s.length|0];
+  for(let i=0;i<220;i++){f.fillStyle=`rgba(220,205,255,${rnd(.15,.75)})`;f.fillText(azar('.....··+*'),rnd(0,W),rnd(0,hor*.85));}
+  // luna (Metzli significa luna en náhuatl)
+  const lx=W*.84,ly=H*.15,lr=Math.min(W,H)*.06;
+  f.fillStyle='#e9ddff';
+  for(let y=-lr;y<=lr;y+=9)for(let x=-lr;x<=lr;x+=7)
+    if(x*x+y*y<lr*lr&&Math.hypot(x+lr*.5,y+lr*.2)>lr*.9)f.fillText('@',lx+x,ly+y);
+  const colinas=()=>{
+    for(const [alto,fase,arriba,abajo] of [[.19,1,'#512456','#170a2a'],[.13,3.4,'#723049','#1d0b2b'],[.07,5.6,'#21324a','#090e20']]){
+      const gr=f.createLinearGradient(0,hor-H*alto,0,hor);gr.addColorStop(0,arriba);gr.addColorStop(1,abajo);
+      f.fillStyle=gr;f.beginPath();f.moveTo(0,hor);
+      for(let x=0;x<=W+6;x+=6){const u=x/W*6.28;f.lineTo(x,hor-H*alto*(.62+.25*Math.sin(u*1.3+fase)+.13*Math.sin(u*3.1+fase*2)));}
+      f.lineTo(W+6,hor);f.fill();
+      f.strokeStyle='#d9ccff66';f.lineWidth=2.5;f.stroke();
+    }
+    // abetos nevados
+    for(let i=0;i<W/34;i++){const x=i*34+(i*17)%23,h=18+(i*29)%26;
+      f.fillStyle='#120a22';for(let k=0;k<3;k++){const y=hor-k*h*.28,a=h*(.42-k*.1);f.beginPath();f.moveTo(x-a,y);f.lineTo(x,y-h*.55);f.lineTo(x+a,y);f.fill();}
+      f.fillStyle='#cfc4f0';f.fillRect(x-1,hor-h*1.1,2,3);}
+    // catedral de cúpulas de cebolla
+    const s=Math.max(.6,Math.min(W/760,H/700)),px=Math.max(W*.18,95*s);
+    for(const [dx,alto,r,col] of [[-62,62,17,'#2f8f7a'],[62,62,17,'#b8405a'],[-34,92,19,'#c9902f'],[34,92,19,'#4a63b8'],[0,128,23,'#8a3fa8']]){
+      const x=px+dx*s,y=hor-alto*s,a=r*s;
+      f.fillStyle='#3a1630';f.fillRect(x-a*.6,y,a*1.2,alto*s);
+      f.fillStyle='#ffc857';f.fillRect(x-2*s,y+14*s,4*s,9*s);
+      f.fillStyle=col;f.beginPath();f.moveTo(x-a*.7,y);f.bezierCurveTo(x-a*1.6,y-a,x-a*.1,y-a*1.2,x,y-a*2.1);f.bezierCurveTo(x+a*.1,y-a*1.2,x+a*1.6,y-a,x+a*.7,y);f.fill();
+      f.strokeStyle='#ffffff55';f.lineWidth=2*s;for(const k of [-.45,.45]){f.beginPath();f.moveTo(x+a*k,y);f.quadraticCurveTo(x+a*k*2.2,y-a,x,y-a*2.1);f.stroke();}
+      f.fillStyle='#ffd23f';f.fillRect(x-s,y-a*2.1-11*s,2*s,11*s);f.fillRect(x-4*s,y-a*2.1-8*s,8*s,2*s);
+      f.fillStyle='#e9ddff';f.fillRect(x-a*.75,y-2*s,a*1.5,3*s);
+    }
+  };
+  colinas();
+  const lago=f.createLinearGradient(0,hor,0,H);lago.addColorStop(0,'#1f0d34');lago.addColorStop(1,'#04020c');
+  f.fillStyle=lago;f.fillRect(0,hor,W,H-hor);
+  f.save();f.beginPath();f.rect(0,hor,W,H-hor);f.clip();f.globalAlpha=.4;f.translate(0,hor*1.6);f.scale(1,-.6);colinas();f.restore();
+  for(let i=0;i<130;i++){const y=hor+Math.pow(Math.random(),1.5)*(H-hor),an=rnd(10,60);
+    f.fillStyle=`rgba(${azar(['255,170,110','230,120,200','120,160,255'])},${rnd(.05,.22)})`;f.fillRect(rnd(-20,W),y,an,1.4);}
+}
+
+function sonido(){
+  if(!audio)return;
+  const n=audio.sampleRate*1.2,b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(Math.pow(1-i/n,6)+(Math.random()<.002?1-i/n:0));
+  const s=audio.createBufferSource(),l=audio.createBiquadFilter(),v=audio.createGain();
+  s.buffer=b;l.type='lowpass';l.frequency.value=420;v.gain.value=.8;
+  s.connect(l).connect(v).connect(audio.destination);s.start();
+  // golpe grave
+  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+  o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.6);
+  g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.8);
+}
+
+function lanzar(x,y,r,morado){cohetes.push({morado,x0:x+rnd(-60,60),x1:x,y1:y,r,t:0,x,y:hor});}
+
+// Cada chispa vuela hasta su lugar dentro del girasol
+function girasol(x,y,r,morado){
+  const giro=rnd(-.4,.4),inclina=1;
+  const add=(px,py,col,s)=>{const cs=Math.cos(giro),sn=Math.sin(giro);
+    parts.push({x,y,ch:morado||s>1.8?'*':s>1.65?'@':'+',dx:px*cs-py*sn,dy:(px*sn+py*cs)*inclina,col:morado?(s===1.7?'#ff7ad9':s<1.65?'#8f4dff':'#c084ff'):col,s,t:0,vida:rnd(2.8,3.8)});};
+  for(let capa=0;capa<2;capa++)for(let p=0;p<16;p++){
+    const a=(p+capa*.5)/16*Math.PI*2,largo=r*(capa?.86:1);
+    for(let i=0;i<=11;i++){
+      const u=i/11,rad=r*.42+(largo-r*.42)*u,an=Math.sin(u*Math.PI)*r*.095;
+      for(const lado of [-1,0,1]){
+        if(!lado&&i%2)continue;
+        add(Math.cos(a)*rad-Math.sin(a)*an*lado,Math.sin(a)*rad+Math.cos(a)*an*lado,capa?'#ff9f1c':'#ffd93d',capa?1.6:2);
+      }
+    }
+  }
+  for(let i=1;i<170;i++){const a=i*2.39996,rad=r*.38*Math.sqrt(i/170);
+    add(Math.cos(a)*rad,Math.sin(a)*rad,i%3?'#c8641e':'#ffb347',1.7);}
+  sonido();
+}
+
+const copos=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),s:rnd(1,2.8),v:rnd(.03,.09)}));
+let antes=0;
+function cuadro(ms){
+  const dt=Math.min((ms-antes)/1000,.04);antes=ms;
+  c.globalCompositeOperation='destination-out';c.fillStyle=`rgba(0,0,0,${1-Math.pow(.001,dt*1.6)})`;c.fillRect(0,0,W,H);
+  c.globalCompositeOperation='source-over';
+  c.font='bold 11px JetBrains Mono,monospace';c.textAlign='center';c.textBaseline='middle';
+  // estrellas fugaces
+  if(Math.random()<dt*.6)fugaces.push({x:rnd(W*.2,W*1.1),y:rnd(0,H*.35),v:rnd(380,620),t:0});
+  fugaces=fugaces.filter(e=>{
+    e.t+=dt;e.x-=e.v*dt;e.y+=e.v*dt*.45;
+    for(let i=0;i<9;i++){c.fillStyle=`rgba(225,210,255,${(1-i/9)*(1-e.t/1.1)})`;c.fillText(i?'-':'*',e.x+i*8,e.y-i*3.6);}
+    return e.t<1.1;
+  });
+  // nieve
+  c.fillStyle='#e9ddffcc';
+  for(const n of copos){n.y=(n.y+n.v*dt)%1;c.beginPath();c.arc(n.x*W+Math.sin(ms*.001+n.v*200)*14,n.y*H,n.s,0,7);c.fill();}
+  cohetes=cohetes.filter(k=>{
+    k.t+=dt/1.1;const e=1-Math.pow(1-Math.min(k.t,1),2);
+    k.x=k.x0+(k.x1-k.x0)*e;k.y=hor+(k.y1-hor)*e;
+    c.fillStyle='#fff3c4';c.fillText('|',k.x,k.y);
+    if(k.t<1)return true;girasol(k.x1,k.y1,k.r,k.morado);return false;
+  });
+  parts=parts.filter(p=>{
+    p.t+=dt;if(p.t>p.vida)return false;
+    const e=1-Math.pow(1-Math.min(p.t/.9,1),4),cae=Math.pow(Math.max(0,p.t-2.2),2)*9;
+    const x=p.x+p.dx*e,y=p.y+p.dy*e+cae;
+    c.globalAlpha=Math.min(1,(p.vida-p.t)/1.2)*(p.t>2&&Math.random()<.25?.2:1);
+    c.fillStyle=p.col;c.fillText(p.ch,x,y);
+    if(y<hor){c.globalAlpha*=.12;c.fillRect(x+Math.sin(y*.3+ms*.004)*3,hor+(hor-y)*.35,6,1.5);}
+    c.globalAlpha=1;return true;
+  });
+  requestAnimationFrame(cuadro);
+}
+
+const luego=(ms,fn)=>timers.push(setTimeout(fn,ms));
+const radio=()=>Math.min(W*.3,H*.19,190);
+function show(){
+  const r=radio();
+  lanzar(W/2,H*.34,r*1.15);
+  luego(900,()=>lanzar(W*.22,H*.24,r*.65));
+  luego(1500,()=>lanzar(W*.78,H*.22,r*.7));
+  (function sigue(){luego(rnd(1100,2000),()=>{if(!document.hidden)lanzar(rnd(.15,.85)*W,rnd(.18,.45)*H,radio()*rnd(.45,.85));sigue();});})();
+}
+
+function empezar(){
+  timers.forEach(clearTimeout);timers=[];parts=[];cohetes=[];activo=false;
+  document.body.classList.remove('fin');$('msg').classList.remove('ver');$('msg').style.visibility='hidden';
+  $('fecha').textContent='31/12/2026';$('hora').textContent='23:59:57';
+  [58,59].forEach((s,i)=>luego((i+1)*1000,()=>$('hora').textContent='23:59:'+s));
+  luego(3000,()=>{activo=true;$('fecha').textContent='01/01/2027';$('hora').textContent='00:00:00';});
+  luego(4200,()=>{document.body.classList.add('fin');show();});
+  luego(8500,()=>{$('msg').style.visibility='';$('msg').classList.add('ver');});
+}
+
+$('titulo').textContent='¡Feliz Año Nuevo'+(NOMBRE?', '+NOMBRE:'')+'!';
+for(let i=0;i<45;i++){const s=document.createElement('i');s.className='e';s.textContent=i%3?'·':'✦';s.style.cssText=`left:${rnd(2,96)}%;top:${rnd(2,96)}%;font-style:normal;animation-delay:-${rnd(0,2)}s`;$('inicio').append(s);}
+for(let i=0;i<4;i++){const s=document.createElement('i');s.className='fz';s.style.cssText=`left:${rnd(50,100)}%;top:${rnd(0,55)}%;animation-delay:${i*1.3}s`;$('inicio').append(s);}
+for(let i=0;i<40;i++){const s=document.createElement('i');s.className='n';s.textContent='❄︎';s.style.cssText=`left:${rnd(0,98)}%;font-size:${rnd(8,18)}px;animation-duration:${rnd(6,13)}s;animation-delay:-${rnd(0,12)}s`;$('inicio').append(s);}
+$('rus').replaceChildren(...[...$('rus').textContent].map((l,i)=>{const s=document.createElement('span');s.textContent=l;s.style.animationDelay=i*.1+'s';return s;}));
+$('texto').textContent=MENSAJE;
+$('msg').style.visibility='hidden';
+$('abrir').onclick=()=>{
+  try{audio=new (window.AudioContext||window.webkitAudioContext)();audio.resume();}catch(e){}
+  $('inicio').classList.add('fuera');empezar();
+};
+C.addEventListener('pointerdown',e=>{if(activo)lanzar(e.clientX,Math.min(e.clientY,hor-40),radio()*.7,true);});
+addEventListener('resize',medir);
+medir();requestAnimationFrame(cuadro);
+</script>
+</body>
+</html>
