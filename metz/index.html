@@ -43,11 +43,11 @@ button{font:700 20px VT323,monospace;background:#ffd23f;color:#241600;border:0;b
 <div class="capa" id="reloj" hidden><div id="fecha">31/12/2026</div><div id="hora">23:59:55</div></div>
 <div class="capa" id="ayuda" hidden>Celular: joystick para caminar, desliza para mirar · PC: clic, mouse, WASD, Shift y Espacio (Esc suelta el cursor)</div>
 <div id="pad" hidden><i id="mira"></i><div id="joy"><div id="perilla"></div></div></div>
-<div class="capa" id="msg"><h1>¡Feliz Año Nuevo, Metzcitita preciosa!</h1><div id="rus" lang="ru">С Новым годом!</div><p id="texto"></p><button id="explorar">Explorar el mundo</button></div>
+<div class="capa" id="msg"><h1>¡Feliz Año Nuevo, Metzcitita preciosa!</h1><div id="rus" lang="ru">С Новым годом!</div><p id="texto"></p><button id="explorar">Presiona aquí</button></div>
 <div class="capa" id="pista" hidden></div>
 <div id="inicio">
 <svg width="110" height="110" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd23f" d="M3 0h4v1H5v1H4v2H3v2h1v2h1v1h4v1H8v1H3V9H2V8H1V7H0V3h1V2h1V1h1z"/></svg>
-<h1>Mira, tengo algo para ti</h1><button id="abrir">Abre tu regalo</button></div>
+<h1>Hola, bonita. Tengo algo para ti.</h1><p>Presiona aquí abajito</p><button id="abrir">Abre tu regalo</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const MENSAJE="No hay girasoles de noche, así que te hice unos en el cielo.\nY, si me preguntas qué deseo para este año, deseo que logres cosas increíbles, que este año te regale momentos preciosos y que, egoístamente, pueda estar cerquita de ti para verlos y echarte porras.\nTe quiero.\n\n¿Cuál es tu deseo para este año?";
@@ -153,9 +153,11 @@ function puntos(n,caja,tam,color,niebla){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));
   const p=new T.Points(g,new T.PointsMaterial({color,size:tam,fog:niebla}));S.add(p);return p;
 }
-puntos(700,[260,20,220,280,-120],1.3,'#e9ddff',false);
+// estrellas en toda la bóveda del cielo
+{const a=[];for(let i=0;i<1800;i++){const u=rnd(-.04,1),g=rnd(0,6.283),k=Math.sqrt(1-u*u)*280;a.push(k*Math.cos(g),u*280,k*Math.sin(g));}
+const eg=new T.BufferGeometry();eg.setAttribute('position',new T.Float32BufferAttribute(a,3));S.add(new T.Points(eg,new T.PointsMaterial({color:'#e9ddff',size:1.5,fog:false})));}
 const nieve=puntos(900,[45,0,40,60,30],.18,'#ffffff',true);
-const fugaces=[0,1,2].map(i=>{const m=new T.Mesh(new T.BoxGeometry(9,.25,.25),new T.MeshBasicMaterial({color:'#fff3c4',fog:false}));m.rotation.z=.4;m.userData.t=i*1.7;S.add(m);return m;});
+const fugaces=[0,1,2,3,4,5,6].map(i=>{const m=new T.Mesh(new T.BoxGeometry(9,.25,.25),new T.MeshBasicMaterial({color:'#fff3c4',fog:false}));m.rotation.z=.4;m.userData.t=i*.7;m.userData.a=i*.9;S.add(m);return m;});
 
 // Fuegos artificiales: chispas luminosas con estela
 const MAX=36000,fg=new T.BufferGeometry(),fp=new Float32Array(MAX*3),fc=new Float32Array(MAX*3),o=new T.Object3D(),tono=new T.Color(),oro=new T.Color('#ffc36b');
@@ -248,7 +250,7 @@ function pista(){
 }
 $('explorar').onclick=()=>{
   ex=!ex;document.exitPointerLock&&document.exitPointerLock();jx=jy=vx=vz=0;$('msg').classList.toggle('mini',ex);$('pad').hidden=!ex;$('reloj').hidden=ex;pista();
-  $('explorar').textContent=ex?(matchMedia('(pointer:fine)').matches?'Ver mensaje (M)':'Ver mensaje'):'Explorar el mundo';
+  $('explorar').textContent=ex?(matchMedia('(pointer:fine)').matches?'Ver mensaje (M)':'Ver mensaje'):'Presiona aquí';
   for(const k in teclas)teclas[k]=0;
 };
 addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat&&fiesta&&$('msg').classList.contains('ver'))$('explorar').onclick();});
@@ -266,7 +268,7 @@ R.setAnimationLoop(ms=>{
   flores.forEach(f=>f.rotation.z=Math.sin(s*1.6+f.position.x*.2+f.position.z*.15)*.09);
   const n=nieve.geometry.attributes.position;
   for(let i=0;i<n.count;i++){let y=n.getY(i)-dt*(1.5+i%3);if(y<0)y=40;n.setY(i,y);}n.needsUpdate=true;
-  fugaces.forEach(m=>{const u=(m.userData.t+=dt);m.visible=u<1.4;m.position.set(90-u*80,85-u*32,-140);if(u>5){m.userData.t=0;}});
+  fugaces.forEach(m=>{const d=m.userData,u=(d.t+=dt),x=90-u*80,c=Math.cos(d.a),n=Math.sin(d.a);m.visible=u<1.4;m.rotation.y=d.a;m.position.set(x*c-140*n,85-u*32,-x*n-140*c);if(u>5){d.t=0;d.a=rnd(-3.14,3.14);}});
 
   if(ini!==null&&!fiesta){
     const seg=55+Math.floor((ms-ini)/1000);
